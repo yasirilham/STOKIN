@@ -1,3 +1,5 @@
+import type { LicensePlan } from "@/types/database";
+
 export type AccountStatus =
   | "unconfigured"
   | "unauthenticated"
@@ -24,12 +26,27 @@ const ONBOARDING_PATHS = new Set([
   "/pengaturan",
 ]);
 
+const PRO_ONLY_PATHS = new Set([
+  "/supplier",
+  "/pembelian",
+  "/pos",
+  "/laporan-penjualan",
+]);
+
+export function isProPlan(
+  status: AccountStatus,
+  plan?: LicensePlan | null
+): boolean {
+  return status === "active" && plan === "pro";
+}
+
 /**
- * Menentukan rute pengalihan berdasarkan status akun, toko, dan lisensi (F-AUTH-05 & F-AUTH-06).
+ * Menentukan rute pengalihan berdasarkan status akun, toko, dan lisensi (F-AUTH-05, F-AUTH-06, Fase 2 Pro).
  */
 export function resolveAccessRedirect(
   status: AccountStatus,
-  pathname: string
+  pathname: string,
+  plan?: LicensePlan | null
 ): string | null {
   if (status === "unconfigured") {
     return null;
@@ -61,6 +78,10 @@ export function resolveAccessRedirect(
       return "/aktivasi-lisensi";
     }
     return null;
+  }
+
+  if (PRO_ONLY_PATHS.has(pathname) && !isProPlan(status, plan)) {
+    return "/akses-ditolak?alasan=khusus-pro";
   }
 
   return null;

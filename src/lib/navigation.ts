@@ -1,3 +1,5 @@
+import type { LicensePlan } from "@/types/database";
+
 export type NavIconName =
   | "home"
   | "dashboard"
@@ -14,7 +16,10 @@ export type NavIconName =
   | "alert"
   | "report"
   | "sync"
-  | "settings";
+  | "settings"
+  | "truck"
+  | "cart"
+  | "pos";
 
 export interface NavItem {
   href: string;
@@ -77,7 +82,7 @@ const ONBOARDING_NAV_ITEMS: NavItem[] = [
   },
 ];
 
-const ACTIVE_NAV_ITEMS: NavItem[] = [
+const ACTIVE_BASIC_NAV_ITEMS: NavItem[] = [
   {
     href: "/dashboard",
     label: "Dashboard",
@@ -140,13 +145,45 @@ const ACTIVE_NAV_ITEMS: NavItem[] = [
   },
 ];
 
+const PRO_EXTRA_NAV_ITEMS: NavItem[] = [
+  {
+    href: "/pos",
+    label: "POS Kasir",
+    description: "Penjualan & cetak struk",
+    iconName: "pos",
+  },
+  {
+    href: "/supplier",
+    label: "Supplier",
+    description: "Daftar pemasok barang",
+    iconName: "truck",
+  },
+  {
+    href: "/pembelian",
+    label: "Pembelian",
+    description: "Kulakan dari supplier",
+    iconName: "cart",
+  },
+];
+
 /**
- * Mengembalikan daftar navigasi sesuai status login dan aktivasi lisensi (F-AUTH-05).
+ * Mengembalikan daftar navigasi sesuai status login, aktivasi lisensi, dan paket (Basic vs Pro).
  */
 export function getNavItems(
   isAuthenticated: boolean,
-  licenseActive = false
+  licenseActive = false,
+  licensePlan?: LicensePlan | string | null
 ): NavItem[] {
   if (!isAuthenticated) return PUBLIC_NAV_ITEMS;
-  return licenseActive ? ACTIVE_NAV_ITEMS : ONBOARDING_NAV_ITEMS;
+  if (!licenseActive) return ONBOARDING_NAV_ITEMS;
+
+  if (licensePlan === "pro") {
+    return [
+      ...ACTIVE_BASIC_NAV_ITEMS.slice(0, 5),
+      ...PRO_EXTRA_NAV_ITEMS,
+      ...ACTIVE_BASIC_NAV_ITEMS.slice(5),
+    ];
+  }
+
+  return ACTIVE_BASIC_NAV_ITEMS;
 }

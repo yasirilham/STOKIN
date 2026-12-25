@@ -26,6 +26,13 @@ const REASON_DETAILS: Record<
     actionHref: "/login",
     actionLabel: "Masuk Kembali",
   },
+  "khusus-pro": {
+    title: "Fitur Khusus Paket Pro",
+    message:
+      "Fitur Supplier, Pembelian, POS, dan Laporan Penjualan hanya tersedia untuk toko dengan lisensi Paket Pro.",
+    actionHref: "/dashboard",
+    actionLabel: "Kembali ke Dashboard",
+  },
 };
 
 export default async function AccessDeniedPage({

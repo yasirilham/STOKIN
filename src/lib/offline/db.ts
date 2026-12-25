@@ -8,6 +8,7 @@ export interface CachedOfflineProduct {
   unit: string;
   stock: number;
   min_stock: number;
+  selling_price?: number | null;
   updated_at: string;
 }
 
@@ -98,6 +99,10 @@ export async function saveCachedProducts(
             unit: p.unit,
             stock: Number(p.stock),
             min_stock: Number(p.min_stock),
+            selling_price:
+              p.selling_price !== undefined && p.selling_price !== null
+                ? Number(p.selling_price)
+                : null,
             updated_at: now,
           } satisfies CachedOfflineProduct);
         }

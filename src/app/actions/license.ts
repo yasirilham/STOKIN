@@ -34,6 +34,6 @@ export async function activateLicenseAction(
   revalidatePath("/aktivasi-lisensi");
   revalidatePath("/profil-toko");
   revalidatePath("/pengaturan");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { success: "Lisensi berhasil diaktifkan untuk toko Anda." };
 }

@@ -8,6 +8,7 @@ export interface SelectableProduct {
   unit: string;
   stock: number;
   min_stock: number;
+  selling_price?: number | null;
 }
 
 export interface MovementHistoryRow {
@@ -29,7 +30,7 @@ export async function getActiveProductsForStore(
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("products")
-    .select("id, name, sku, unit, stock, min_stock")
+    .select("id, name, sku, unit, stock, min_stock, selling_price")
     .eq("store_id", storeId)
     .eq("is_archived", false)
     .eq("is_active", true)

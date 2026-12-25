@@ -117,6 +117,6 @@ export async function saveStoreProfileAction(
   revalidatePath("/profil-toko");
   revalidatePath("/aktivasi-lisensi");
   revalidatePath("/pengaturan");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { success: "Profil toko berhasil disimpan." };
 }

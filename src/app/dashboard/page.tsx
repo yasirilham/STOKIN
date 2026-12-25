@@ -6,6 +6,9 @@ import {
   ArrowRight,
   ArrowUpFromLine,
   ClipboardList,
+  Receipt,
+  ShoppingCart,
+  Truck,
 } from "lucide-react";
 import { resolveAccessRedirect } from "@/lib/auth/access";
 import { getAccountContext } from "@/lib/auth/session";
@@ -62,18 +65,34 @@ export default async function DashboardPage() {
     .eq("store_id", ctx.store.id)
     .gte("occurred_at", todayStartIso);
 
+  const isPro = ctx.license?.plan === "pro";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Dashboard Persediaan
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              Dashboard Persediaan
+            </h1>
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold uppercase text-emerald-700">
+              {ctx.license?.plan ?? "basic"}
+            </span>
+          </div>
           <p className="mt-1 text-sm text-slate-600">
             Ringkasan stok toko <strong>{ctx.store.name}</strong>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {isPro && (
+            <Link
+              href="/pos"
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 min-h-[42px] text-sm font-semibold text-white hover:bg-slate-800"
+            >
+              <Receipt className="h-4 w-4" aria-hidden="true" />
+              <span>POS Kasir</span>
+            </Link>
+          )}
           <Link
             href="/stok-masuk"
             className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3.5 min-h-[42px] text-sm font-semibold text-white hover:bg-emerald-700"
@@ -197,7 +216,53 @@ export default async function DashboardPage() {
       </section>
 
       {/* Pintasan Operasional */}
-      <section className="grid grid-cols-1 gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {isPro && (
+          <>
+            <Link
+              href="/supplier"
+              className="rounded-xl bg-white p-4 border border-slate-200 hover:border-emerald-300 flex items-center justify-between transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Truck
+                  className="h-5 w-5 text-emerald-700"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Kelola Supplier
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Daftar pemasok barang toko (Pro)
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </Link>
+
+            <Link
+              href="/pembelian"
+              className="rounded-xl bg-white p-4 border border-slate-200 hover:border-emerald-300 flex items-center justify-between transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <ShoppingCart
+                  className="h-5 w-5 text-emerald-700"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Pembelian Supplier
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Catat kulakan &amp; tambah stok otomatis (Pro)
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </Link>
+          </>
+        )}
+
         <Link
           href="/laporan"
           className="rounded-xl bg-white p-4 border border-slate-200 hover:border-emerald-300 flex items-center justify-between transition-colors"

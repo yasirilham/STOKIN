@@ -73,3 +73,71 @@ export interface StockMovementRecord {
   notes: string | null;
   created_at: string;
 }
+
+export interface SupplierRecord {
+  id: string;
+  store_id: string;
+  name: string;
+  phone: string;
+  address: string | null;
+  notes: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PurchaseRecord {
+  id: string;
+  store_id: string;
+  supplier_id: string;
+  user_id: string;
+  purchase_number: string;
+  total_amount: number;
+  purchased_at: string;
+  notes: string | null;
+  created_at: string;
+  suppliers?: { id: string; name: string } | null;
+}
+
+export interface PurchaseItemRecord {
+  id: string;
+  purchase_id: string;
+  store_id: string;
+  product_id: string;
+  quantity: number;
+  unit: string;
+  unit_cost: number;
+  subtotal: number;
+  created_at: string;
+  products?: { id: string; name: string } | null;
+}
+
+export interface SaleRecord {
+  id: string;
+  store_id: string;
+  user_id: string;
+  sale_number: string;
+  sale_type: "sale" | "return";
+  parent_sale_id: string | null;
+  total_amount: number;
+  paid_amount: number;
+  change_amount: number;
+  payment_method: string;
+  status: "completed" | "cancelled";
+  sold_at: string;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface SaleItemRecord {
+  id: string;
+  sale_id: string;
+  store_id: string;
+  product_id: string;
+  product_name: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+  subtotal: number;
+  created_at: string;
+}

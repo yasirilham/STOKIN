@@ -4,6 +4,7 @@ const SHELL_URLS = [
   "/offline",
   "/stok-masuk",
   "/stok-keluar",
+  "/pos",
   "/status-sinkronisasi",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

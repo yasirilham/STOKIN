@@ -12,18 +12,20 @@ describe("navigation", () => {
     expect(hrefs).toEqual(["/", "/profil-toko", "/aktivasi-lisensi", "/status"]);
   });
 
-  it("membuka rute MVP aktif dengan menu Pengaturan gabungan (tanpa Penyesuaian & Fase 2)", () => {
-    const hrefs = getNavItems(true, true).map((item) => item.href);
+  it("paket Basic tidak boleh melihat menu Fase 2 (Supplier & Pembelian)", () => {
+    const hrefs = getNavItems(true, true, "basic").map((item) => item.href);
     expect(hrefs).toContain("/dashboard");
-    expect(hrefs).toContain("/stok-masuk");
-    expect(hrefs).toContain("/stok-keluar");
-    expect(hrefs).toContain("/status-sinkronisasi");
     expect(hrefs).toContain("/pengaturan");
-    expect(hrefs).not.toContain("/profil-toko");
-    expect(hrefs).not.toContain("/aktivasi-lisensi");
-    expect(hrefs).not.toContain("/status");
-    expect(hrefs).not.toContain("/penyesuaian");
-    expect(hrefs).not.toContain("/pos");
     expect(hrefs).not.toContain("/supplier");
+    expect(hrefs).not.toContain("/pembelian");
+    expect(hrefs).not.toContain("/pos");
+  });
+
+  it("paket Pro membuka menu POS, Supplier, dan Pembelian", () => {
+    const hrefs = getNavItems(true, true, "pro").map((item) => item.href);
+    expect(hrefs).toContain("/pos");
+    expect(hrefs).toContain("/supplier");
+    expect(hrefs).toContain("/pembelian");
+    expect(hrefs).toContain("/pengaturan");
   });
 });

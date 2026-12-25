@@ -17,10 +17,13 @@ import {
   LogOut,
   Menu,
   Package,
+  Receipt,
   RefreshCw,
   Settings,
+  ShoppingCart,
   Store,
   Tags,
+  Truck,
   UserPlus,
   X,
 } from "lucide-react";
@@ -77,6 +80,12 @@ function NavIcon({
       return <RefreshCw className={className} aria-hidden="true" />;
     case "settings":
       return <Settings className={className} aria-hidden="true" />;
+    case "truck":
+      return <Truck className={className} aria-hidden="true" />;
+    case "cart":
+      return <ShoppingCart className={className} aria-hidden="true" />;
+    case "pos":
+      return <Receipt className={className} aria-hidden="true" />;
     default:
       return <Home className={className} aria-hidden="true" />;
   }
@@ -154,7 +163,11 @@ export function AppShell({
   const [pendingLogoutCount, setPendingLogoutCount] = useState<number | null>(
     null
   );
-  const navItems = getNavItems(isAuthenticated, Boolean(licenseActive));
+  const navItems = getNavItems(
+    isAuthenticated,
+    Boolean(licenseActive),
+    licensePlan
+  );
 
   async function handleLogoutClick() {
     const counts = await countUnsyncedMovements(storeId ?? undefined);
