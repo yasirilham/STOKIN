@@ -18,6 +18,7 @@ import {
   Menu,
   Package,
   RefreshCw,
+  Settings,
   Store,
   Tags,
   UserPlus,
@@ -74,6 +75,8 @@ function NavIcon({
       return <ClipboardList className={className} aria-hidden="true" />;
     case "sync":
       return <RefreshCw className={className} aria-hidden="true" />;
+    case "settings":
+      return <Settings className={className} aria-hidden="true" />;
     default:
       return <Home className={className} aria-hidden="true" />;
   }

@@ -13,7 +13,8 @@ export type NavIconName =
   | "history"
   | "alert"
   | "report"
-  | "sync";
+  | "sync"
+  | "settings";
 
 export interface NavItem {
   href: string;
@@ -132,22 +133,10 @@ const ACTIVE_NAV_ITEMS: NavItem[] = [
     iconName: "sync",
   },
   {
-    href: "/profil-toko",
-    label: "Profil Toko",
-    description: "Identitas & kontak toko",
-    iconName: "store",
-  },
-  {
-    href: "/aktivasi-lisensi",
-    label: "Lisensi",
-    description: "Status paket toko",
-    iconName: "key",
-  },
-  {
-    href: "/status",
-    label: "Status",
-    description: "Kesiapan sistem",
-    iconName: "activity",
+    href: "/pengaturan",
+    label: "Pengaturan",
+    description: "Profil toko, lisensi & status",
+    iconName: "settings",
   },
 ];
 

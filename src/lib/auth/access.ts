@@ -18,7 +18,11 @@ const PUBLIC_PATHS = new Set([
   "/akses-ditolak",
 ]);
 
-const ONBOARDING_PATHS = new Set(["/profil-toko", "/aktivasi-lisensi"]);
+const ONBOARDING_PATHS = new Set([
+  "/profil-toko",
+  "/aktivasi-lisensi",
+  "/pengaturan",
+]);
 
 /**
  * Menentukan rute pengalihan berdasarkan status akun, toko, dan lisensi (F-AUTH-05 & F-AUTH-06).
