@@ -109,3 +109,69 @@ export function validatePosSaleInput(input: {
     },
   };
 }
+
+export function validateSaleReturnInput(input: {
+  parentSaleId: string;
+  reason: string;
+}): ValidationResult<{ parentSaleId: string; reason: string }> {
+  const parentSaleId = input.parentSaleId.trim();
+  if (!parentSaleId) {
+    return { ok: false, error: "ID transaksi asal wajib diisi." };
+  }
+
+  const reason = input.reason.trim();
+  if (reason.length < 3) {
+    return {
+      ok: false,
+      error: "Alasan pembatalan/retur wajib diisi (minimal 3 karakter).",
+    };
+  }
+
+  return {
+    ok: true,
+    data: { parentSaleId, reason },
+  };
+}
+
+export function summarizeSalesReport(
+  rows: Array<{
+    sale_type: "sale" | "return";
+    status: "completed" | "cancelled";
+    total_amount: number;
+  }>
+): {
+  completedSalesCount: number;
+  cancelledSalesCount: number;
+  returnsCount: number;
+  netSalesAmount: number;
+  returnsAmount: number;
+} {
+  let completedSalesCount = 0;
+  let cancelledSalesCount = 0;
+  let returnsCount = 0;
+  let netSalesAmount = 0;
+  let returnsAmount = 0;
+
+  for (const row of rows) {
+    const amount = Number(row.total_amount) || 0;
+    if (row.sale_type === "sale") {
+      if (row.status === "completed") {
+        completedSalesCount += 1;
+        netSalesAmount += amount;
+      } else {
+        cancelledSalesCount += 1;
+      }
+    } else if (row.sale_type === "return") {
+      returnsCount += 1;
+      returnsAmount += amount;
+    }
+  }
+
+  return {
+    completedSalesCount,
+    cancelledSalesCount,
+    returnsCount,
+    netSalesAmount: Math.round(netSalesAmount * 100) / 100,
+    returnsAmount: Math.round(returnsAmount * 100) / 100,
+  };
+}

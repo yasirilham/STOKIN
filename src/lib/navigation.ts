@@ -19,7 +19,8 @@ export type NavIconName =
   | "settings"
   | "truck"
   | "cart"
-  | "pos";
+  | "pos"
+  | "salesReport";
 
 export interface NavItem {
   href: string;
@@ -163,6 +164,12 @@ const PRO_EXTRA_NAV_ITEMS: NavItem[] = [
     label: "Pembelian",
     description: "Kulakan dari supplier",
     iconName: "cart",
+  },
+  {
+    href: "/laporan-penjualan",
+    label: "Laporan Penjualan",
+    description: "Omzet & retur POS",
+    iconName: "salesReport",
   },
 ];
 

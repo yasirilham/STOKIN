@@ -23,6 +23,7 @@ import {
   ShoppingCart,
   Store,
   Tags,
+  TrendingUp,
   Truck,
   UserPlus,
   X,
@@ -86,6 +87,8 @@ function NavIcon({
       return <ShoppingCart className={className} aria-hidden="true" />;
     case "pos":
       return <Receipt className={className} aria-hidden="true" />;
+    case "salesReport":
+      return <TrendingUp className={className} aria-hidden="true" />;
     default:
       return <Home className={className} aria-hidden="true" />;
   }

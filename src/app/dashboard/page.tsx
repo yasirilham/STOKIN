@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Receipt,
   ShoppingCart,
+  TrendingUp,
   Truck,
 } from "lucide-react";
 import { resolveAccessRedirect } from "@/lib/auth/access";
@@ -255,6 +256,27 @@ export default async function DashboardPage() {
                   </p>
                   <p className="text-xs text-slate-500">
                     Catat kulakan &amp; tambah stok otomatis (Pro)
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </Link>
+
+            <Link
+              href="/laporan-penjualan"
+              className="rounded-xl bg-white p-4 border border-slate-200 hover:border-emerald-300 flex items-center justify-between transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <TrendingUp
+                  className="h-5 w-5 text-emerald-700"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Laporan Penjualan
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Omzet POS, cetak ulang struk &amp; retur (Pro)
                   </p>
                 </div>
               </div>
